@@ -2,9 +2,8 @@ name: Sync Notion to Calendar
 
 on:
   schedule:
-    # Runs weekly on Monday at 06:00 UTC
-    - cron: "*/30 * * * *"
-  workflow_dispatch: # Allow manual trigger
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
