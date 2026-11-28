@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   sync:
@@ -37,3 +39,21 @@ jobs:
           git add notion_calendar.ics
           git diff --cached --quiet || git commit -m "Update calendar $(date -u +%Y-%m-%d)"
           git push
+
+      - name: Prepare calendar for Pages
+        run: |
+          mkdir -p public
+          cp notion_calendar.ics public/
+          echo "Notion Calendar Feed" > public/index.html
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload calendar
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
